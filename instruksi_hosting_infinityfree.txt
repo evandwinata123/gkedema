@@ -1,0 +1,97 @@
+===================================================
+INSTRUKSI HOSTING LARAVEL KE INFINITYFREE
+===================================================
+Aplikasi: GKEdema - Sistem Informasi Gereja
+
+Langkah-langkah:
+
+1. DI KOMPUTER LOKAL (Sebelum Upload)
+---------------------------------------
+a. Buka terminal di folder proyek:
+   cd d:\laragon\www\gkedema
+
+b. Generate APP_KEY:
+   php artisan key:generate
+
+c. Optimasi untuk production:
+   php artisan optimize:clear
+   composer install --optimize-autoloader --no-dev
+
+d. Export database:
+   - Buka Laragon -> MySQL -> HeidiSQL
+   - Klik kanan database "gkedema" -> Export SQL
+   - Simpan file: gkedema.sql
+
+
+2. DI CPANEL INFINITYFREE
+---------------------------------------
+a. Login ke InfinityFree cPanel
+b. Create Database:
+   - MySQL Databases -> Buat database, user, password
+   - Import file gkedema.sql ke database tersebut
+
+c. Upload File via FTP:
+   - Gunakan FileZilla atau FTP bawaan InfinityFree
+   - Upload SEMUA folder dan file (kecuali node_modules, .git)
+   - Pastikan folder vendor/ ikut terupload (paling penting!)
+
+
+3. KONFIGURASI .env
+---------------------------------------
+Edit file .env di hosting (via FTP atau File Manager):
+   APP_URL=https://namadomain.infinityfreeapp.com
+   
+   DB_CONNECTION=mysql
+   DB_HOST=(host database dari InfinityFree, biasanya sqlXXX.infinityfree.com)
+   DB_PORT=3306
+   DB_DATABASE=(nama database)
+   DB_USERNAME=(username database)
+   DB_PASSWORD=(password database)
+
+
+4. SET ROOT DIRECTORY (WAJIB!)
+---------------------------------------
+Di cPanel:
+- Pilih domain -> Settings
+- Root Directory: Ganti ke /public
+- Save
+
+
+5. STORAGE LINK (Manual)
+---------------------------------------
+Buat folder secara manual via FTP:
+   /public/storage/
+   /public/storage/images/
+   
+Lalu upload file gambar:
+   storage/app/public/images/LOGO_GKE.png -> copy ke public/storage/images/
+   storage/app/public/images/gkedema.png -> copy ke public/storage/images/
+
+
+6. HAPUS CACHE LARAVEL
+---------------------------------------
+Via File Manager cPanel, hapus folder:
+   /bootstrap/cache/
+   (kecuali file .gitignore)
+
+
+7. SET PERMISSION
+---------------------------------------
+Set permission folder:
+   /storage -> 755
+   /bootstrap/cache -> 755
+   /public -> 755
+
+
+8. TES AKSES
+---------------------------------------
+Buka: https://namadomain.infinityfreeapp.com
+Login: evandwinata@gmail.com / 12345678
+
+
+Jika masih error 500, coba tambahkan di public/index.php baris ke-2:
+   error_reporting(E_ALL);
+   ini_set('display_errors', 1);
+   
+Lalu refresh halaman untuk melihat error spesifiknya.
+===================================================
